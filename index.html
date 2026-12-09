@@ -74,16 +74,17 @@
     }
 
     .brand { display: flex; align-items: center; gap: 12px; color: var(--text-dark); }
-    
+
     .brand-logo {
       width: 45px;
       height: 45px;
       border-radius: 50%;
-      object-fit: cover;
       border: 1px solid var(--border-light);
       background: #fff;
+      display: block;
+      flex: none;
     }
-    
+
     .brand-text {
       font-family: var(--serif);
       font-size: 1.6rem;
@@ -233,7 +234,7 @@
     input, textarea { width: 100%; padding: 1rem; background: var(--bg-white); border: 1px solid var(--border-light); font-family: var(--sans); font-size: 0.85rem; color: var(--text-dark); outline: none; transition: border-color 0.25s ease; }
     input:focus, textarea:focus { border-color: var(--accent-gold); }
     textarea { min-height: 140px; resize: vertical; }
-    
+
     button.submit {
       justify-self: start;
       padding: 1rem 2.5rem;
@@ -271,7 +272,7 @@
       .nav-links { flex-direction: column; width: 100%; }
       .hero { min-height: 92vh; }
       .hero h1 { font-size: clamp(2.8rem, 13vw, 4.6rem); }
-      .brand-text span { display: none; } 
+      .brand-text span { display: none; }
       .brand-logo { width: 35px; height: 35px; }
     }
   </style>
@@ -280,8 +281,20 @@
 
   <header class="site-header">
     <a href="#home" class="brand">
-      <!-- ⬇️ PASTE LOGO LINK HERE ⬇️ -->
-      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=100&q=80" alt="My Mystery Logo" class="brand-logo">
+      <!-- INLINE LOGO (required so the Great Vibes font loads correctly) -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="brand-logo" aria-hidden="true" focusable="false">
+        <defs>
+          <style>
+            @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+            .logo-text {
+              font-family: 'Great Vibes', cursive;
+              font-size: 250px;
+              fill: #000000;
+            }
+          </style>
+        </defs>
+        <text x="250" y="250" text-anchor="middle" dominant-baseline="middle" class="logo-text">My</text>
+      </svg>
       <span class="brand-text">My <span>Mystery</span></span>
     </a>
 
@@ -369,16 +382,16 @@
       <div class="gallery-grid">
         <!-- ⬇️ PASTE TEARDROP NECKLACE LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80" alt="Colorful teardrop necklace"></figure>
-        
+
         <!-- ⬇️ PASTE RED HEART LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Red heart earrings"></figure>
-        
+
         <!-- ⬇️ PASTE BUTTERFLY LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Butterfly studs"></figure>
-        
+
         <!-- ⬇️ PASTE FLOWER LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Pink flower earrings"></figure>
-        
+
         <!-- ⬇️ PASTE STATEMENT NECKLACE LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80" alt="Statement necklace"></figure>
       </div>
